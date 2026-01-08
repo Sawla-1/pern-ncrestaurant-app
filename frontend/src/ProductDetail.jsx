@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { API_URL } from "./api.js";
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -15,7 +16,7 @@ export default function ProductDetail() {
     try {
       setAdding(true);
       setMessage("");
-      const res = await fetch("http://localhost:5000/cart/add", {
+      const res = await fetch(`${API_URL}/cart/add`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -44,7 +45,7 @@ export default function ProductDetail() {
     try {
       setAdding(true);
       setMessage("");
-      const res = await fetch("http://localhost:5000/cart/decrement", {
+      const res = await fetch(`${API_URL}/cart/decrement`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -75,7 +76,7 @@ export default function ProductDetail() {
   useEffect(() => {
     const loadProduct = async () => {
       try {
-        const res = await fetch(`http://localhost:5000/products/${id}`);
+        const res = await fetch(`${API_URL}/products/${id}`);
         if (!res.ok) {
           setError("Product not found.");
           setLoading(false);
@@ -97,7 +98,7 @@ export default function ProductDetail() {
   useEffect(() => {
     const loadCartQuantity = async () => {
       try {
-        const res = await fetch("http://localhost:5000/cart");
+        const res = await fetch(`${API_URL}/cart`);
         const data = await res.json();
         const item = data.find(
           (entry) => String(entry.product_id) === String(id)

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "./api.js";
 
 export default function Order() {
   const [orders, setOrders] = useState([]);
@@ -10,7 +11,7 @@ export default function Order() {
   useEffect(() => {
     const loadOrders = async () => {
       try {
-        const res = await fetch("http://localhost:5000/orders");
+        const res = await fetch(`${API_URL}/orders`);
         if (!res.ok) {
           const err = await res.json().catch(() => ({}));
           throw new Error(err?.message || "Failed to fetch orders");

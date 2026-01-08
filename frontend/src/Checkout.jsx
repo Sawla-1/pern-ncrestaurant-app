@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "./api.js";
 
 export default function Checkout() {
   const [cartItems, setCartItems] = useState([]);
@@ -9,7 +10,7 @@ export default function Checkout() {
   useEffect(() => {
     const loadCart = async () => {
       try {
-        const res = await fetch("http://localhost:5000/cart");
+        const res = await fetch(`${API_URL}/cart`);
         const data = await res.json();
         setCartItems(data);
       } catch (err) {
@@ -33,7 +34,7 @@ export default function Checkout() {
 
   const handlePlaceOrder = async () => {
     try {
-      const res = await fetch("http://localhost:5000/orders/place", {
+      const res = await fetch(`${API_URL}/orders/place`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
       });
