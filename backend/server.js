@@ -13,11 +13,11 @@ const { Pool } = pkg;
 // PostgreSQL Connection
 // -----------------------------
 const pool = new Pool({
-  user: "postgres", // change to your username
-  host: "localhost",
-  database: "general_testing", // your database name
-  password: "2172002", // your DB password
-  port: 5432,
+  connectionString: process.env.DATABASE_URL,
+  ssl:
+    process.env.NODE_ENV === "production"
+      ? { rejectUnauthorized: false }
+      : false,
 });
 
 // -----------------------------
