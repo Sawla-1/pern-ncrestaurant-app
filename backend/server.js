@@ -26,7 +26,7 @@ const pool = new Pool({
 const app = express();
 app.use(express.json());
 app.use(cors({
-  origin: "https://frontend-ex4w.onrender.com"
+  origin: "https://frontend-0b93.onrender.com"
 }));
 
 // -----------------------------
