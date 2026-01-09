@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "./api";
 export default function Cart() {
   const [cartItems, setCartItems] = useState([]);
   const navigate = useNavigate();
   useEffect(() => {
-    fetch("http://localhost:5000/cart")
+    fetch(`${API_URL}/cart`)
       .then((res) => res.json())
       .then((data) => setCartItems(data))
       .catch((err) => console.error("Fetch error:", err));
@@ -17,7 +18,7 @@ export default function Cart() {
 
   const removeFromCart = async (productId) => {
     try {
-      const res = await fetch("http://localhost:5000/cart/remove", {
+      const res = await fetch(`${API_URL}/cart/remove`, {
         method: "DELETE",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ product_id: productId }),
